@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-api
+  labels:
+    app: devops-api
+spec:
+  type: NodePort  # Accessible from host machine
+  selector:
+    app: devops-api
+  ports:
+  - port: 8000        # Service port (internal)
+    targetPort: 8000  # Container port
+    nodePort: 30080   # External port on node (30000-32767)
+    protocol: TCP
+    name: http
+  
+  # Session affinity (optional, for sticky sessions)
+  sessionAffinity: None

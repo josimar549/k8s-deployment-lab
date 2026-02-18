@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Namespace to deploy into
+namespace: devops
+
+# Resources to deploy
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml
+  - hpa.yaml
+
+# Common labels applied to all resources
+commonLabels:
+  project: devops-api
+  managed-by: kustomize
+
+# Common annotations
+commonAnnotations:
+  description: "DevOps REST API deployment"
+  maintainer: "josimar85209@gmail.com"
